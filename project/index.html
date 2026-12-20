@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Task Manager — Organize Your Day</title>
+  <meta
+    name="description"
+    content="Smart Task Manager is a modern, beginner-friendly task management website built with HTML, CSS, and JavaScript."
+  />
+
+  <!-- Inline blue-purple SVG favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M18 33l9 9 19-20' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+  />
+
+  <!-- Separate CSS file (uses instant system fonts for zero-delay loading) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ========================
+       SITE NAVBAR
+       ======================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <a href="#home" class="brand" aria-label="Smart Task Manager home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4" />
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          </svg>
+        </span>
+        <span class="brand-text">Smart Task <span>Manager</span></span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+        <a href="#home" class="nav-item active">Home</a>
+        <a href="#features" class="nav-item">Features</a>
+        <a href="#how-it-works" class="nav-item">How It Works</a>
+        <a href="#dashboard" class="nav-item">Dashboard</a>
+        <a href="#about" class="nav-item">About</a>
+        <a href="#contact" class="nav-item">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </button>
+
+        <a href="#dashboard" class="btn-primary btn-nav-cta">Open App</a>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========================
+         1. HOME / HERO SECTION
+         ======================== -->
+    <section class="hero-section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="section-pill">Free &bull; Offline-Ready &bull; Local Storage</span>
+          <h1>Organize Your Day. <span class="gradient-text">Finish More Tasks.</span></h1>
+          <p class="hero-description">
+            Smart Task Manager is a clean, modern, and beginner-friendly task management website.
+            Add goals, set priorities, track completion progress, and keep everything saved right in your browser.
+          </p>
+          <div class="hero-buttons">
+            <a href="#dashboard" class="btn-primary btn-lg">
+              <span>Start Managing Tasks</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+            <a href="#features" class="btn-outline btn-lg">Explore Features</a>
+          </div>
+          <div class="hero-trust">
+            <div><strong id="heroTotalStat">5</strong><span>Total Tasks</span></div>
+            <div><strong id="heroCompletedStat">2</strong><span>Completed</span></div>
+            <div><strong id="heroRateStat">40%</strong><span>Progress</span></div>
+          </div>
+        </div>
+
+        <!-- Live Synced Dashboard Preview Card -->
+        <div class="hero-preview-card" aria-label="Live task summary preview">
+          <div class="preview-header">
+            <div class="preview-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="preview-date" id="currentDate">Today</span>
+          </div>
+
+          <div class="preview-stats">
+            <div class="preview-stat blue">
+              <span class="preview-label">Total Tasks</span>
+              <strong id="previewTotal">0</strong>
+            </div>
+            <div class="preview-stat purple">
+              <span class="preview-label">Completed</span>
+              <strong id="previewCompleted">0</strong>
+            </div>
+          </div>
+
+          <div class="preview-progress">
+            <div class="preview-progress-top">
+              <span>Completion Progress</span>
+              <strong id="previewPercent">0%</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="previewFill"></div>
+            </div>
+          </div>
+
+          <ul class="preview-task-list" id="heroPreviewList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         2. FEATURES SECTION
+         ======================== -->
+    <section class="page-section" id="features">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-pill">Features</span>
+          <h2>Everything You Need to Stay Productive</h2>
+          <p>Simple enough for beginners, polished enough for everyday planning.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon blue" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="2" />
+                <rect x="14" y="3" width="7" height="7" rx="2" />
+                <rect x="14" y="14" width="7" height="7" rx="2" />
+                <rect x="3" y="14" width="7" height="7" rx="2" />
+              </svg>
+            </div>
+            <h3>Modern Dashboard UI</h3>
+            <p>Track Total Tasks, Completed Tasks, Pending Tasks, and live completion percentage at a glance.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon purple" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+              </svg>
+            </div>
+            <h3>Add, Edit &amp; Complete</h3>
+            <p>Create new tasks in seconds, update details with a clean edit modal, and check off finished items smoothly.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon indigo" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                <line x1="7" y1="7" x2="7.01" y2="7" />
+              </svg>
+            </div>
+            <h3>Categories &amp; Priority</h3>
+            <p>Group work into Work, Study, Personal, or Health with High, Medium, and Low priority badges plus due dates.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon blue" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+            </div>
+            <h3>Instant Search &amp; Filters</h3>
+            <p>Find any task quickly by keyword, completion status, or priority level without reloading the page.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon purple" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                <polyline points="17 21 17 13 7 13 7 21" />
+                <polyline points="7 3 7 8 15 8" />
+              </svg>
+            </div>
+            <h3>Local Storage Auto-Save</h3>
+            <p>Your tasks stay saved automatically inside your browser — even after closing the tab or refreshing.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon green" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+                <line x1="12" y1="18" x2="12.01" y2="18" />
+              </svg>
+            </div>
+            <h3>Mobile-Friendly &amp; Themes</h3>
+            <p>Responsive layout adapts to phones, tablets, and desktops with both clean light mode and soft dark mode.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         3. HOW IT WORKS SECTION
+         ======================== -->
+    <section class="page-section section-tinted" id="how-it-works">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-pill">How It Works</span>
+          <h2>Three Simple Steps to Better Focus</h2>
+          <p>Start organizing your schedule in under a minute.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-number">01</span>
+            <h3>Add Your Tasks</h3>
+            <p>Type a task title, optionally pick a category, priority, and due date, then click Add Task.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">02</span>
+            <h3>Track &amp; Complete</h3>
+            <p>Click any task circle to mark it done. Watch your Completed Tasks count and progress bar climb.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">03</span>
+            <h3>Stay Saved Automatically</h3>
+            <p>Every update is stored in browser Local Storage and can be exported as a JSON backup anytime.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         4. INTERACTIVE DASHBOARD APP
+         ======================== -->
+    <section class="page-section" id="dashboard">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-pill">Interactive App</span>
+          <h2>Your Smart Task Dashboard</h2>
+          <p id="greetingText">Manage your tasks below — every change saves automatically.</p>
+        </div>
+
+        <div class="app-workspace">
+          <!-- Workspace Sub-Navigation Tabs -->
+          <div class="workspace-tabs" role="tablist" aria-label="Dashboard sections">
+            <button type="button" class="tab-btn active" data-tab="overview" role="tab" aria-selected="true">
+              Overview
+            </button>
+            <button type="button" class="tab-btn" data-tab="tasks" role="tab" aria-selected="false">
+              My Tasks <span class="tab-badge" id="navTotalBadge">0</span>
+            </button>
+            <button type="button" class="tab-btn" data-tab="completed" role="tab" aria-selected="false">
+              Completed <span class="tab-badge purple" id="navCompletedBadge">0</span>
+            </button>
+            <button type="button" class="tab-btn" data-tab="settings" role="tab" aria-selected="false">
+              Settings &amp; Backup
+            </button>
+          </div>
+
+          <!-- TAB 1: OVERVIEW -->
+          <div class="tab-panel active" id="tab-overview" role="tabpanel">
+            <div class="stats-grid">
+              <article class="stat-card stat-blue">
+                <div class="stat-info">
+                  <span class="stat-label">Total Tasks</span>
+                  <strong class="stat-value" id="totalTasks">0</strong>
+                </div>
+                <div class="stat-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="16" rx="3" />
+                    <line x1="7" y1="9" x2="17" y2="9" />
+                    <line x1="7" y1="13" x2="13" y2="13" />
+                  </svg>
+                </div>
+              </article>
+
+              <article class="stat-card stat-purple">
+                <div class="stat-info">
+                  <span class="stat-label">Completed Tasks</span>
+                  <strong class="stat-value" id="completedTasks">0</strong>
+                </div>
+                <div class="stat-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M8.5 12.5l2.5 2.5 4.5-5" />
+                  </svg>
+                </div>
+              </article>
+
+              <article class="stat-card stat-amber">
+                <div class="stat-info">
+                  <span class="stat-label">Pending Tasks</span>
+                  <strong class="stat-value" id="pendingTasks">0</strong>
+                </div>
+                <div class="stat-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <polyline points="12 7 12 12 15 14" />
+                  </svg>
+                </div>
+              </article>
+
+              <article class="stat-card stat-indigo">
+                <div class="stat-info">
+                  <span class="stat-label">Completion Rate</span>
+                  <strong class="stat-value" id="completionRate">0%</strong>
+                </div>
+                <div class="stat-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="20" x2="18" y2="10" />
+                    <line x1="12" y1="20" x2="12" y2="4" />
+                    <line x1="6" y1="20" x2="6" y2="14" />
+                  </svg>
+                </div>
+              </article>
+            </div>
+
+            <div class="dashboard-grid">
+              <!-- Quick Add + Focus Tasks -->
+              <div class="inner-card">
+                <div class="card-header">
+                  <h3>Quick Add Task</h3>
+                </div>
+                <form class="quick-form" id="quickTaskForm" novalidate>
+                  <input
+                    type="text"
+                    id="quickTaskInput"
+                    class="input-field"
+                    placeholder="Add a new task and press Enter..."
+                    aria-label="Quick add task"
+                    maxlength="120"
+                    autocomplete="off"
+                  />
+                  <button type="submit" class="btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                      <line x1="12" y1="5" x2="12" y2="19" />
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                    <span>Add Task</span>
+                  </button>
+                </form>
+                <p class="form-error" id="quickError" role="alert"></p>
+
+                <div class="card-header sub-header">
+                  <h3>Focus Tasks</h3>
+                  <button type="button" class="text-link" id="viewAllFocusBtn">View all tasks &rarr;</button>
+                </div>
+                <ul class="task-list" id="dashboardTaskList"></ul>
+                <div class="empty-state compact" id="dashboardEmpty" hidden>
+                  <p>All caught up! Add a new task above to keep moving.</p>
+                </div>
+              </div>
+
+              <!-- Progress + Category Breakdown -->
+              <div class="inner-card">
+                <div class="card-header">
+                  <h3>Overall Progress</h3>
+                  <span class="pill-percent" id="progressPercent">0%</span>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+                  <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-caption" id="progressCaption">0 of 0 tasks completed</p>
+
+                <div class="divider"></div>
+
+                <div class="card-header sub-header">
+                  <h3>By Category</h3>
+                </div>
+                <div class="breakdown-list" id="categoryBreakdown"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: MY TASKS (FULL MANAGER) -->
+          <div class="tab-panel" id="tab-tasks" role="tabpanel">
+            <div class="inner-card">
+              <div class="card-header">
+                <h3>Create Detailed Task</h3>
+              </div>
+              <form class="detailed-form" id="taskForm" novalidate>
+                <div class="form-row-main">
+                  <input
+                    type="text"
+                    id="taskInput"
+                    class="input-field"
+                    placeholder="What do you need to get done?"
+                    aria-label="New task name"
+                    maxlength="120"
+                    autocomplete="off"
+                  />
+                  <button type="submit" class="btn-primary" id="addTaskBtn">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                      <line x1="12" y1="5" x2="12" y2="19" />
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                    <span>Add Task</span>
+                  </button>
+                </div>
+
+                <div class="form-row-meta">
+                  <label class="meta-field">
+                    <span>Category</span>
+                    <select id="taskCategory" class="select-field">
+                      <option value="Work">Work</option>
+                      <option value="Study">Study</option>
+                      <option value="Personal" selected>Personal</option>
+                      <option value="Health">Health</option>
+                    </select>
+                  </label>
+
+                  <label class="meta-field">
+                    <span>Priority</span>
+                    <select id="taskPriority" class="select-field">
+                      <option value="high">High</option>
+                      <option value="medium" selected>Medium</option>
+                      <option value="low">Low</option>
+                    </select>
+                  </label>
+
+                  <label class="meta-field">
+                    <span>Due Date</span>
+                    <input type="date" id="taskDueDate" class="input-field" />
+                  </label>
+                </div>
+              </form>
+              <p class="form-error" id="inputError" role="alert"></p>
+            </div>
+
+            <div class="inner-card">
+              <div class="toolbar">
+                <div class="search-box">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                  <input type="search" id="searchInput" placeholder="Search tasks..." aria-label="Search tasks" />
+                </div>
+
+                <div class="toolbar-controls">
+                  <div class="filter-group" role="group" aria-label="Filter by status">
+                    <button type="button" class="filter-btn active" data-filter="all">All</button>
+                    <button type="button" class="filter-btn" data-filter="active">Active</button>
+                    <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+                  </div>
+
+                  <select id="priorityFilter" class="select-field compact-select" aria-label="Filter by priority">
+                    <option value="all">All Priorities</option>
+                    <option value="high">High Priority</option>
+                    <option value="medium">Medium Priority</option>
+                    <option value="low">Low Priority</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="list-meta-bar">
+                <span id="visibleCountText">Showing 0 tasks</span>
+                <button type="button" class="btn-danger-ghost" id="clearCompletedBtn" hidden>
+                  Clear Completed
+                </button>
+              </div>
+
+              <ul class="task-list" id="taskList" aria-label="Full task list"></ul>
+
+              <div class="empty-state" id="emptyState" hidden>
+                <div class="empty-icon" aria-hidden="true">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9" />
+                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                  </svg>
+                </div>
+                <h3 id="emptyTitle">No tasks found</h3>
+                <p id="emptyMessage">Add your first task above to get started!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: COMPLETED TASKS -->
+          <div class="tab-panel" id="tab-completed" role="tabpanel">
+            <div class="inner-card">
+              <div class="card-header">
+                <div>
+                  <h3>Completed Tasks</h3>
+                  <p class="card-sub" id="completedViewSubtitle">Tasks you have finished appear here.</p>
+                </div>
+                <button type="button" class="btn-danger-ghost" id="clearCompletedViewBtn" hidden>
+                  Clear All Completed
+                </button>
+              </div>
+
+              <ul class="task-list" id="completedTaskList"></ul>
+
+              <div class="empty-state" id="completedEmptyState" hidden>
+                <div class="empty-icon" aria-hidden="true">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M8.5 12.5l2.5 2.5 4.5-5" />
+                  </svg>
+                </div>
+                <h3>No completed tasks yet</h3>
+                <p>Click the circle next to any task to mark it as completed.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: SETTINGS & BACKUP -->
+          <div class="tab-panel" id="tab-settings" role="tabpanel">
+            <div class="inner-card">
+              <div class="card-header">
+                <h3>Appearance &amp; Data Controls</h3>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <strong>Color Theme</strong>
+                  <p>Switch between clean light mode and soft dark mode.</p>
+                </div>
+                <button type="button" class="btn-secondary" id="settingsThemeBtn">Switch Theme</button>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <strong>Export Backup (JSON)</strong>
+                  <p>Download all your saved tasks as a backup file.</p>
+                </div>
+                <button type="button" class="btn-secondary" id="exportBtn">Export JSON</button>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <strong>Restore Sample Tasks</strong>
+                  <p>Replace your current list with the 5 beginner sample tasks.</p>
+                </div>
+                <button type="button" class="btn-secondary" id="resetSampleBtn">Restore Samples</button>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <strong>Delete All Tasks</strong>
+                  <p>Permanently remove all tasks stored in this browser.</p>
+                </div>
+                <button type="button" class="btn-danger" id="clearAllBtn">Delete All</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         5. ABOUT SECTION
+         ======================== -->
+    <section class="page-section section-tinted" id="about">
+      <div class="container about-grid">
+        <div>
+          <span class="section-pill">About This Project</span>
+          <h2>Built Clean &amp; Simple for Beginners</h2>
+          <p class="about-copy">
+            Smart Task Manager is a complete front-end web application crafted using only
+            <strong>HTML5</strong>, <strong>CSS3</strong>, and <strong>JavaScript</strong>.
+            With no heavy frameworks or backend setup required, anyone can open it, learn from it,
+            and customize it right away.
+          </p>
+          <ul class="check-list">
+            <li>Separate, well-commented <code>index.html</code>, <code>style.css</code>, and <code>script.js</code></li>
+            <li>Instant browser persistence via <code>localStorage</code></li>
+            <li>Responsive mobile-first design with smooth animations</li>
+          </ul>
+        </div>
+
+        <div class="about-highlights">
+          <div class="highlight-card">
+            <strong>3 Files</strong>
+            <span>HTML, CSS &amp; JS</span>
+          </div>
+          <div class="highlight-card">
+            <strong>100% Free</strong>
+            <span>No sign-up needed</span>
+          </div>
+          <div class="highlight-card">
+            <strong>Auto-Save</strong>
+            <span>Browser Local Storage</span>
+          </div>
+          <div class="highlight-card">
+            <strong>Responsive</strong>
+            <span>Desktop &amp; Mobile</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         6. CONTACT SECTION
+         ======================== -->
+    <section class="page-section" id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-pill">Contact</span>
+          <h2>Send Feedback or Say Hello</h2>
+          <p>Try out the working client-side contact form below.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="info-card">
+              <h3>Project Support</h3>
+              <p>Have an idea for a new feature or want to customize Smart Task Manager? Reach out anytime.</p>
+            </div>
+            <div class="info-card">
+              <div class="info-item">
+                <span class="info-label">Email</span>
+                <strong>hello@smarttaskmanager.local</strong>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Storage Key</span>
+                <code>smart_task_manager_tasks</code>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Tech Stack</span>
+                <strong>HTML &bull; CSS &bull; JavaScript</strong>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form inner-card" id="contactForm" novalidate>
+            <label class="meta-field">
+              <span>Your Name</span>
+              <input type="text" id="contactName" class="input-field" placeholder="Enter your name" required />
+            </label>
+
+            <label class="meta-field">
+              <span>Email Address</span>
+              <input type="email" id="contactEmail" class="input-field" placeholder="you@example.com" required />
+            </label>
+
+            <label class="meta-field">
+              <span>Message</span>
+              <textarea id="contactMessage" class="input-field textarea-field" rows="4" placeholder="Write your message..." required></textarea>
+            </label>
+
+            <p class="form-error" id="contactError" role="alert"></p>
+            <p class="form-success" id="contactSuccess" role="status"></p>
+
+            <button type="submit" class="btn-primary btn-full">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================
+       SITE FOOTER
+       ======================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+          </span>
+          <span class="brand-text">Smart Task <span>Manager</span></span>
+        </a>
+        <p>Plan clearly, track progress visually, and finish your day strong — right from your browser.</p>
+      </div>
+
+      <div>
+        <h4>Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#dashboard">Dashboard</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Project</h4>
+        <ul class="footer-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><code>index.html</code></li>
+          <li><code>style.css</code> &amp; <code>script.js</code></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="footerYear">2026</span> Smart Task Manager. Built with HTML, CSS &amp; JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- Edit Task Modal -->
+  <div class="modal-backdrop" id="editModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+      <div class="modal-header">
+        <h3 id="editModalTitle">Edit Task</h3>
+        <button type="button" class="icon-btn" id="closeModalBtn" aria-label="Close edit modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="editTaskForm" class="modal-form" novalidate>
+        <label class="meta-field">
+          <span>Task Title</span>
+          <input type="text" id="editTaskInput" class="input-field" maxlength="120" required />
+        </label>
+
+        <div class="form-row-meta two-col">
+          <label class="meta-field">
+            <span>Category</span>
+            <select id="editTaskCategory" class="select-field">
+              <option value="Work">Work</option>
+              <option value="Study">Study</option>
+              <option value="Personal">Personal</option>
+              <option value="Health">Health</option>
+            </select>
+          </label>
+
+          <label class="meta-field">
+            <span>Priority</span>
+            <select id="editTaskPriority" class="select-field">
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="meta-field">
+          <span>Due Date</span>
+          <input type="date" id="editTaskDueDate" class="input-field" />
+        </label>
+
+        <p class="form-error" id="editError" role="alert"></p>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="cancelEditBtn">Cancel</button>
+          <button type="submit" class="btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop" id="confirmModal" hidden>
+    <div class="modal-card modal-small" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <h3 id="confirmTitle">Are you sure?</h3>
+      <p id="confirmMessage" class="confirm-text"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="confirmCancelBtn">Cancel</button>
+        <button type="button" class="btn-danger" id="confirmOkBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Separate JavaScript file (deferred for faster initial render) -->
+  <script src="script.js" defer></script>
+</body>
+</html>
